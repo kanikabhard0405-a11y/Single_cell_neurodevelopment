@@ -1,0 +1,5 @@
+# Notebook audit
+
+The submitted notebook preserved filtered raw counts, then directly called log1p. It did not call normalize_total. The saved value 5.04985601 for a raw count of 155 equals ln(156), confirming the omission. The corrected workflow normalizes the filtered feature totals to 10,000 per cell, verifies the totals before and after log transformation, and reruns all downstream steps. Previously reported QC summaries remain based on original counts; previously reported expression summaries, embeddings, cluster assignments and ARIs must be recalculated. Retain the original notebook privately as a learning record. This review package strips stale outputs and personal filesystem paths.
+
+The original C3/C4/C5 contrasts are not hardcoded. Instead all within-experiment day-7 cluster pairs with at least 10 cells on each side in both analyses are reported descriptively; this threshold is a review choice, not a statistical cutoff. Interpret the regenerated cluster table before naming groups.
